@@ -45,6 +45,8 @@
 <!-- page CSS: inside a visual only -->
 <style>
   /* each card shows the trip stop that student is most excited about */
+  /* giving and students size to what they hold, no blank screen under them */
+  main > section#giving, main > section#students { min-height: 0 !important; height: auto; }
   .stop-line { color: var(--accent); margin: 0; }
   #profile .stop-line { margin-top: var(--s-2); }
   #students .tile__media { --tile-ratio: 16 / 9; }
@@ -107,7 +109,7 @@
     </div></div>
   </section>
 
-  <section class="section statement" id="giving" data-moment="word-highlight" aria-label="How giving works">
+  <section class="section statement ground-surface" id="giving" data-moment="word-highlight" aria-label="How giving works">
     <div class="wrap">
       <p class="t-label">How giving works</p>
       <p class="mo-wh__text">Each Donate button opens that student&rsquo;s own page on the trip organizer&rsquo;s site, so your gift lands in <strong>their trip account</strong>. No parent collects it, holds it or passes it along.</p>
