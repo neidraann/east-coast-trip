@@ -41,13 +41,9 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <!-- page CSS: inside a visual only -->
 <style>
-  /* a student's picture until a family sends a photograph: the first initial on the school's navy or heron blue */
-  .initial { position: absolute; inset: 0; display: grid; place-items: center; color: #f4f6f9;
-    font: var(--display-weight) clamp(96px, 12vw, 176px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl);
-    background: var(--tone, #193257); transition: transform 600ms var(--ease); }
-  .initial[data-tone="1"] { --tone: #204e8d; }
-  .initial[data-tone="2"] { --tone: #2f5f8f; }
-  @media (hover: hover) and (pointer: fine) { a.tile__media:hover .initial { transform: scale(1.03); } }
+  /* each card shows the trip stop that student is most excited about */
+  .stop-line { color: var(--accent); margin: 0; }
+  #profile .stop-line { margin-top: var(--s-2); }
   #students .tile__media { --tile-ratio: 16 / 9; }
   #students[data-count="3"] .tile__media, #students[data-count="4"] .tile__media { --tile-ratio: 4 / 3; }
 </style>

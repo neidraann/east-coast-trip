@@ -10,9 +10,18 @@
        Use lowercase letters only, no spaces (add a number if two kids
        share a name: "maya2").
     4. "donateUrl" is the student's own donation link on the trip site.
-    5. "photo" is optional. Put the picture in the photos folder and write
-       "photos/maya.jpg". Leave it as "" for no photo (a colored circle
-       with their first initial is shown instead).
+    5. "stop" is the trip stop the student is most excited about. Its
+       photo goes on their card. Pick one of:
+         "statue"    Statue of Liberty
+         "brooklyn"  Brooklyn Bridge
+         "airspace"  Air and Space Museum
+         "lincoln"   Lincoln Memorial
+         "capitol"   U.S. Capitol
+         "hershey"   Hersheypark
+         "liberty"   Independence Hall
+         "central"   Central Park
+       "photo" is optional and wins over the stop: put the picture in the
+       photos folder and write "photos/maya.jpg", or leave it as "".
     6. Any bio answer left as "" is simply not shown.
     7. Set "approved: true" only once the parent has okayed the page.
        Students with approved: false are hidden from the site.
@@ -46,6 +55,7 @@ window.STUDENTS = [
     id: "kenzlie",
     firstName: "Kenzlie",
     approved: true,
+    stop: "statue",
     photo: "",
     tagline: "(Kenzlie's one-line intro goes here)",
     donateUrl: "https://etsi.groupcollect.com/v2/fundraiser/VxXr5zPmB9RvrbeK7brA9q",
@@ -61,6 +71,7 @@ window.STUDENTS = [
     id: "paisley",
     firstName: "Paisley",
     approved: true,
+    stop: "brooklyn",
     photo: "",
     tagline: "(Paisley's one-line intro goes here)",
     donateUrl: "",   // paste Paisley's donation link from the trip site here

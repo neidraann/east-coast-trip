@@ -14,14 +14,33 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
   function hasLink(s) { return /^https:\/\//i.test(s.donateUrl || ""); }
-  function tone(id) {
+  var IMG = "assets/img/photo-";
+  var STOPS = {
+    statue:   { name: "the Statue of Liberty",  img: "f12052584" },
+    brooklyn: { name: "the Brooklyn Bridge",    img: "f4450232" },
+    airspace: { name: "the Air and Space Museum", img: "f138374542" },
+    lincoln:  { name: "the Lincoln Memorial",   img: "f40514872" },
+    capitol:  { name: "the U.S. Capitol",       img: "f17772530" },
+    hershey:  { name: "Hersheypark",            img: "f134654203" },
+    liberty:  { name: "Independence Hall",      img: "f81644782" },
+    central:  { name: "Central Park",           img: "f155456362" }
+  };
+  var STOP_KEYS = Object.keys(STOPS).slice(0, 4);
+  function stopOf(s) {
+    if (STOPS[s.stop]) return STOPS[s.stop];
     var h = 0;
-    for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-    return h % 3;
+    for (var i = 0; i < s.id.length; i++) h = (h * 31 + s.id.charCodeAt(i)) >>> 0;
+    return STOPS[STOP_KEYS[h % STOP_KEYS.length]];
   }
-  function picture(s) {
-    if (s.photo) return '<img src="' + esc(s.photo) + '" alt="' + esc(s.firstName) + '" loading="lazy" data-source="client" data-subject="student">';
-    return '<span class="initial" data-tone="' + tone(s.id) + '" aria-hidden="true">' + esc(s.firstName.charAt(0).toUpperCase()) + "</span>";
+  function picture(s, eager) {
+    if (s.photo) return '<img src="' + esc(s.photo) + '" alt="' + esc(s.firstName) + '"' + (eager ? "" : ' loading="lazy"') + ' data-source="client" data-subject="student">';
+    var st = stopOf(s), base = IMG + st.img;
+    return '<img src="' + base + '-960.jpg" srcset="' + base + '-500.jpg 500w, ' + base + '-960.jpg 960w" sizes="(max-width: 639px) 100vw, 50vw" alt="' +
+      esc(st.name.replace(/^the /, "The ")) + '"' + (eager ? "" : ' loading="lazy"') + ">";
+  }
+  function excitedFor(s) {
+    if (s.photo) return "";
+    return '<p class="t-label stop-line">Can’t wait for ' + esc(stopOf(s).name) + "</p>";
   }
   function profileUrl(s) { return "student.html?s=" + encodeURIComponent(s.id); }
   function donate(s, cls) {
@@ -55,7 +74,7 @@
     grid.innerHTML = n ? shuffle(ALL).map(function (s) {
       return '<article class="tile ' + span + '">' +
         '<a class="tile__media" href="' + profileUrl(s) + '" aria-label="Read ' + esc(s.firstName) + '’s story">' + picture(s) + "</a>" +
-        '<div class="tile__head"><h3>' + esc(s.firstName) + "</h3></div>" +
+        '<div class="tile__head"><h3>' + esc(s.firstName) + "</h3></div>" + excitedFor(s) +
         (s.tagline ? "<p>" + esc(s.tagline) + "</p>" : "") +
         '<div class="btn-row">' + donate(s, "btn--secondary") +
           '<a class="link" href="' + profileUrl(s) + '">Read ' + esc(s.firstName) + "’s story</a></div>" +
@@ -83,14 +102,14 @@
     profile.innerHTML =
       '<div class="span-6 stack-5">' +
         '<p class="t-label muted">' + esc(SITE.tripName || "East Coast Trip") + " · " + esc(SITE.tripYear || "") + "</p>" +
-        '<h1 id="profile-h">' + esc(s.firstName) + "</h1>" + lead +
+        '<h1 id="profile-h">' + esc(s.firstName) + "</h1>" + excitedFor(s) + lead +
         '<div class="btn-row">' + donate(s, "btn--primary") +
           '<button class="btn btn--secondary" type="button" id="share">Share this page</button></div>' +
         '<p class="t-small muted" id="share-msg" role="status"></p>' +
         '<p class="t-small muted">The Donate button opens ' + esc(s.firstName) + "’s page on the trip organizer’s site, where the money goes straight into " +
           esc(s.firstName) + "’s trip account. That page shows " + esc(s.firstName) + "’s full name.</p>" +
       "</div>" +
-      '<div class="tile span-6 start-7"><div class="tile__media">' + picture(s) + "</div></div>";
+      '<div class="tile span-6 start-7"><div class="tile__media">' + picture(s, true) + "</div></div>";
 
     var bio = s.bio || {};
     var qa = Object.keys(QUESTIONS).filter(function (k) { return bio[k]; });
