@@ -1,0 +1,27 @@
+.old/
+.taste-skill/
+shots/
+photos/
+# design-kit parts this site does not use
+assets/objects/
+assets/scenes/
+assets/photos/
+assets/components/
+assets/diagrams/
+assets/icons/
+assets/starter.html
+assets/layout/img/
+assets/layout/hero-*.html
+assets/layout/*.mjs
+assets/layout/layout-check.js
+assets/layout/fonts.html
+assets/layout/demo.css
+assets/moments/*/
+!assets/moments/word-highlight/
+assets/moments/gallery.html
+assets/**/demo.html
+assets/**/*.mjs
+assets/img/photo-f52285683*
+assets/img/photo-f151071619*
+assets/img/photo-f149870925*
+assets/img/photo-f178816322*

@@ -1,35 +1,125 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Student</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>A student on the East Coast trip: East Coast Trip Fund</title>
+<meta name="description" content="One of the Happy Valley and Rock Creek middle schoolers raising money for a week in Washington, Philadelphia, Hershey and New York, and give straight to one student's trip account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="East Coast Trip Fund: help a Happy Valley student get there">
+<meta property="og:description" content="Pick a student and give straight to their trip account. Summer 2027.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f6f9">
+<!-- canonical: add once the fund has its own domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f4f6f9; --p-surface: #e6ebf2; --p-ink: #193257; --p-muted: #546886;
+  --p-accent: #204e8d; --p-accent-ink: #f4f6f9; --p-action: #204e8d; --p-action-ink: #f4f6f9;
+  --p-inv-bg: #193257; --p-inv-surface: #273e62; --p-inv-ink: #f4f6f9; --p-inv-muted: #a1adbe;
+  --p-inv-accent: #f4f6f9; --p-inv-accent-ink: #193257; --p-inv-action: #f4f6f9; --p-inv-action-ink: #193257;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<!-- page CSS: inside a visual only -->
+<style>
+  /* a student's picture until a family sends a photograph: the first initial on the school's navy or heron blue */
+  .initial { position: absolute; inset: 0; display: grid; place-items: center; color: #f4f6f9;
+    font: var(--display-weight) clamp(96px, 12vw, 176px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl);
+    background: var(--tone, #193257); transition: transform 600ms var(--ease); }
+  .initial[data-tone="1"] { --tone: #204e8d; }
+  .initial[data-tone="2"] { --tone: #2f5f8f; }
+  @media (hover: hover) and (pointer: fine) { a.tile__media:hover .initial { transform: scale(1.03); } }
+  #students .tile__media { --tile-ratio: 16 / 9; }
+  #students[data-count="3"] .tile__media, #students[data-count="4"] .tile__media { --tile-ratio: 4 / 3; }
+</style>
 </head>
 <body>
-  <header class="topbar">
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html">East Coast Trip Fund</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="index.html#students">Students</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#giving">Giving</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="index.html#trip">Trip <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="index.html#trip"><div class="panel"><img class="frame__img" src="assets/img/photo-f17772530-500.jpg" alt="The Capitol dome behind blossoming trees" loading="lazy"></div><span class="t-card">Washington, DC</span><span class="t-small muted">Memorials, museums, Capitol Hill</span></a>
+            <a class="menu-card span-3" href="index.html#trip"><div class="panel"><img class="frame__img" src="assets/img/photo-f134654203-500.jpg" alt="Roller coasters and water slides at Hersheypark" loading="lazy"></div><span class="t-card">Hershey</span><span class="t-small muted">Hersheypark and Amish country</span></a>
+            <a class="menu-card span-3" href="index.html#trip"><div class="panel"><img class="frame__img" src="assets/img/photo-f81644782-500.jpg" alt="Independence Hall's brick front and clock tower" loading="lazy"></div><span class="t-card">Philadelphia</span><span class="t-small muted">Independence Hall</span></a>
+            <a class="menu-card span-3" href="index.html#trip"><div class="panel"><img class="frame__img" src="assets/img/photo-f62068084-500.jpg" alt="The Brooklyn Bridge walkway toward Manhattan" loading="lazy"></div><span class="t-card">New York City</span><span class="t-small muted">Broadway, Central Park, the bridge</span></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="index.html#students">See the students</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section" aria-labelledby="profile-h">
     <div class="wrap">
-      <a class="brand" href="index.html"><span data-site="tripName">East Coast Trip</span> Fund</a>
+      <p class="hero-notice" data-preview hidden>Student stories are still being added.</p>
+      <div class="grid" id="profile"></div>
     </div>
-  </header>
-
-  <main class="wrap narrow">
-    <a class="back" href="index.html#students">&larr; Meet all the students</a>
-    <div id="profile"></div>
-  </main>
-
-  <footer>
-    <div class="wrap narrow">
-      <p data-site="contactText">Questions? Ask any of the trip parents.</p>
-      <p>This site comes down once every student&rsquo;s trip is paid for.</p>
+  </section>
+  <section class="section ground-surface" id="answers" aria-labelledby="answers-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="answers-h">In their own words</h2></div>
+      <div class="faq"></div>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <script src="students.js"></script>
-  <script src="app.js"></script>
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-label="About this site">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="index.html">East Coast Trip Fund</a>
+          <p class="footer__lede">Run by Happy Valley and Rock Creek trip parents. The trip is organized by Educational Travel Services, Inc. and is not sponsored by the North Clackamas School District.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Students</h3><ul><li><a href="index.html#students">All students</a></li><li><a href="index.html#giving">How giving works</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Trip</h3><ul><li><a href="index.html#trip">The four cities</a></li><li><a href="flyer.html">Printable flyer</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 East Coast Trip Fund</span>
+        <a class="credits" href="credits.html">Photographs via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+  </div>
+</footer>
+
+<script src="students.js"></script>
+<script src="app.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
